@@ -260,6 +260,7 @@ class WordMap:
         use_text_flow: bool = False,
         presorted: bool = False,
         expand_ligatures: bool = True,
+        x_tolerance: T_num = DEFAULT_X_TOLERANCE,
     ) -> TextMap:
         """
         Given a list of (word, chars) tuples (i.e., a WordMap), return a list of
@@ -344,7 +345,7 @@ class WordMap:
         tuples_by_line = cluster_objects(
             words_sorted_line_dir,
             lambda x: line_cluster_key(x[0]),
-            y_tolerance,
+            y_tolerance if line_dir in ("ttb", "btt") else x_tolerance,
             preserve_order=presorted or use_text_flow,
         )
 
@@ -753,7 +754,7 @@ def extract_text(
         lines = cluster_objects(
             words,
             line_cluster_key,
-            y_tolerance if line_dir_render in ("ttb", "btt") else x_tolerance,
+            y_tolerance if extractor.line_dir in ("ttb", "btt") else x_tolerance,
         )
 
         return TextMap(

@@ -181,6 +181,27 @@ class Test(unittest.TestCase):
                 )
                 assert meets_expectations(output)
 
+    def test_vertical_columns_use_x_tolerance_before_rendering(self):
+        chars = [
+            dict(text=letter, upright=1, x0=x, x1=x + 2, top=0, bottom=4, doctop=0)
+            for letter, x in [("A", 0), ("B", 4)]
+        ]
+        for direction, expected in [("ltr", "A\nB"), ("rtl", "B\nA")]:
+            for layout in [False, True]:
+                assert (
+                    utils.extract_text(
+                        chars,
+                        line_dir=direction,
+                        char_dir="ttb",
+                        line_dir_render="ttb",
+                        char_dir_render="ltr",
+                        x_tolerance=1,
+                        y_tolerance=5,
+                        layout=layout,
+                    )
+                    == expected
+                )
+
     def test_text_render_directions(self):
         path = os.path.join(HERE, "pdfs/line-char-render-example.pdf")
         targets = {

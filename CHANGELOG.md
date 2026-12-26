@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [Unreleased]
+
+### Fixed
+- Use the source line direction to choose between `x_tolerance` and `y_tolerance` when grouping words into lines, even when rendering in another direction.
+
 ## [0.11.11] — 2026-11-20
 
 ### Fixed
