@@ -566,6 +566,12 @@ class Test(unittest.TestCase):
         merged = utils.merge_bboxes(iter(bboxes))
         assert merged == (0, 5, 20, 30)
 
+    def test_resize_top_without_document_coordinates(self):
+        obj = {"top": 10, "bottom": 30, "height": 20, "y0": 70, "y1": 90}
+        resized = utils.resize_object(obj, "top", 15)
+        assert resized == {"top": 15, "bottom": 30, "height": 15, "y0": 70, "y1": 85}
+        assert obj["top"] == 10
+
     def test_resize_object(self):
         obj = {
             "x0": 5,

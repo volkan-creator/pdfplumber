@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [Unreleased]
+
+### Fixed
+- Allow `utils.resize_object` to adjust the top edge of objects without a `doctop` coordinate.
+
 ## [0.11.11] — 2026-11-20
 
 ### Fixed
